@@ -1,66 +1,83 @@
+
 package br.com.parkflow;
 
 import java.util.Scanner;
 
-
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
 
+        Scanner scanner = new Scanner(System.in);
         Estacionamento estacionamento = new Estacionamento();
 
-        System.out.println("""
-        ====================ParkFlow========================
-                1 - Consultar vagas
-                2 - Consultar vagas livres
-                3 - Registrar veículo
-                4 - Retirar veículo
-                5 - Consultar veículo pela placa
-                6 - Consultar histórico de movimentação
-                0 - Sair
-        ====================================================
-                        """);
+        int opcao = -1;
 
-        int opcao = scanner.nextInt();
+        do {
+            System.out.println("""
+            ==================== ParkFlow ====================
+                    1 - Consultar vagas
+                    2 - Consultar vagas livres
+                    3 - Registrar veículo
+                    4 - Retirar veículo
+                    5 - Consultar veículo pela placa
+                    6 - Consultar histórico de movimentação
+                    0 - Sair
+            =================================================
+                    """);
 
-        switch (opcao){
-            case 1:
-                estacionamento.visualizarVagas();
-                break;
+            System.out.print("Escolha uma opção: ");
 
-            case 2:
-                estacionamento.consultarVagasLivres();
-                break;
+            try {
+                opcao = Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Opção inválida! Digite um número.");
+                continue;
+            }
 
-            case 3:
-                System.out.print("Digite a placa do veículo: ");
-                String placa = scanner.nextLine();
+            switch (opcao) {
+                case 1:
+                    estacionamento.visualizarVagas();
+                    break;
 
-                System.out.print("Digite o número da vaga: ");
-                int numeroVaga = scanner.nextInt();
-                scanner.nextLine();
+                case 2:
+                    estacionamento.consultarVagasLivres();
+                    break;
 
-                estacionamento.registrarVeiculos(placa, numeroVaga);
-                break;
+                case 3:
+                    System.out.print("Digite a placa do veículo: ");
+                    String placa = scanner.nextLine();
 
-            case 4:
-                System.out.print("Digite a placa do veículo: ");
-                String placaSaida = scanner.nextLine();
+                    estacionamento.registrarVeiculos(placa);
+                    break;
 
-                estacionamento.registrarSaida(placaSaida);
-                break;
+                case 4:
+                    System.out.print("Digite a placa do veículo: ");
+                    String placaSaida = scanner.nextLine();
 
-            case 5:
-                System.out.print("Digite a placa: ");
-                String placaConsulta = scanner.nextLine();
+                    estacionamento.registrarSaida(placaSaida);
+                    break;
 
-                estacionamento.consultarVeiculo(placaConsulta);
-                break;
+                case 5:
+                    System.out.print("Digite a placa: ");
+                    String placaConsulta = scanner.nextLine();
 
-            case 6:
-                estacionamento.consultarHistorico();
-                break;
-        }
+                    estacionamento.consultarVeiculo(placaConsulta);
+                    break;
 
+                case 6:
+                    estacionamento.consultarHistorico();
+                    break;
+
+                case 0:
+                    System.out.println("Encerrando o ParkFlow...");
+                    break;
+
+                default:
+                    System.out.println("Opção inválida! Tente novamente.");
+                    break;
+            }
+
+        } while (opcao != 0);
+
+        scanner.close();
     }
 }

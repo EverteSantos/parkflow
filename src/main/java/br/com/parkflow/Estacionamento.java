@@ -1,11 +1,11 @@
 
 package br.com.parkflow;
+
 import java.util.ArrayList;
 
 public class Estacionamento {
+
     private ArrayList<String> historico = new ArrayList<>();
-
-
     private String[] vagas = new String[10];
 
     // Visualizar todas as vagas
@@ -55,9 +55,6 @@ public class Estacionamento {
         }
 
         int indice = numeroVaga - 1;
-
-
-        // Verificar se a vaga existe
         if (indice < 0 || indice >= vagas.length) {
             System.out.println("Vaga inexistente!");
             return;
@@ -82,17 +79,13 @@ public class Estacionamento {
             }
         }
 
-        // Verificar se a vaga escolhida está livre
         if (vagas[indice] == null) {
-
             historico.add("ENTRADA | " + placa + " | VAGA | " + numeroVaga);
-
             vagas[indice] = placa;
 
             System.out.println("Veículo registrado com sucesso!");
             System.out.println("Vaga: " + numeroVaga);
             System.out.println("Placa: " + placa);
-
         } else {
             System.out.println("Vaga ocupada!");
             System.out.println("Veículo estacionado: " + vagas[indice]);
@@ -102,29 +95,26 @@ public class Estacionamento {
     // Registrar saída de veículo
     public void registrarSaida(String placa) {
 
-        // Validar a placa
         if (placa == null || placa.isBlank()) {
             System.out.println("Placa inválida!");
-
-
             return;
         }
 
         placa = placa.trim().toUpperCase();
 
-        // Procurar a placa no estacionamento
         for (int i = 0; i < vagas.length; i++) {
 
             if (placa.equals(vagas[i])) {
 
-                historico.add("SAÍDA | " + placa + " | VAGA " + (i + 1));
+                historico.add(
+                        "SAÍDA | " + placa + " | VAGA " + (i + 1)
+                );
 
                 // Liberar a vaga
                 vagas[i] = null;
 
                 System.out.println("Veículo de placa " + placa + " retirado.");
                 System.out.println("Vaga " + (i + 1) + " liberada.");
-
 
                 return;
             }
@@ -133,6 +123,7 @@ public class Estacionamento {
         System.out.println("Placa não encontrada.");
     }
 
+    // Consultar histórico de movimentações
     public void consultarHistorico() {
 
         if (historico.isEmpty()) {
@@ -149,6 +140,7 @@ public class Estacionamento {
         System.out.println("================================================");
     }
 
+    // Consultar veículo pela placa
     public void consultarVeiculo(String placa) {
 
         if (placa == null || placa.isBlank()) {

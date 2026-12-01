@@ -68,6 +68,18 @@ public class Estacionamento {
             }
         }
 
+        int vagasOcupadas = 0;
+        for (String vaga : vagas) {
+            if (vaga != null) {
+                vagasOcupadas++;
+            }
+        }
+
+        if (vagasOcupadas == vagas.length) {
+            System.out.println("Estacionamento lotado! Entrada não permitida.");
+            return;
+        }
+
         // Verificar se a vaga escolhida está livre
         if (vagas[indice] == null) {
 

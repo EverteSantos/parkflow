@@ -37,8 +37,22 @@ public class Estacionamento {
         System.out.println("Total de vagas livres: " + totalLivres);
     }
 
+    public boolean estaLotado() {
+        for (String vaga : vagas) {
+            if (vaga == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     // Registrar veículo em uma vaga
     public void registrarVeiculos(String placa, int numeroVaga) {
+
+        if (estaLotado()) {
+            System.out.println("Estacionamento lotado! Entrada não permitida.");
+            return;
+        }
 
         int indice = numeroVaga - 1;
 
@@ -66,18 +80,6 @@ public class Estacionamento {
                 );
                 return;
             }
-        }
-
-        int vagasOcupadas = 0;
-        for (String vaga : vagas) {
-            if (vaga != null) {
-                vagasOcupadas++;
-            }
-        }
-
-        if (vagasOcupadas == vagas.length) {
-            System.out.println("Estacionamento lotado! Entrada não permitida.");
-            return;
         }
 
         // Verificar se a vaga escolhida está livre

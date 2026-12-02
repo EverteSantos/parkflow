@@ -37,8 +37,28 @@ public class Estacionamento {
         System.out.println("Total de vagas livres: " + totalLivres);
     }
 
-    // Registrar veículo com atribuição automática de vaga
-    public void registrarVeiculos(String placa) {
+    public boolean estaLotado() {
+        for (String vaga : vagas) {
+            if (vaga == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Registrar veículo em uma vaga
+    public void registrarVeiculos(String placa, int numeroVaga) {
+
+        if (estaLotado()) {
+            System.out.println("Estacionamento lotado! Entrada não permitida.");
+            return;
+        }
+
+        int indice = numeroVaga - 1;
+        if (indice < 0 || indice >= vagas.length) {
+            System.out.println("Vaga inexistente!");
+            return;
+        }
 
         // Validar a placa
         if (placa == null || placa.isBlank()) {
@@ -59,30 +79,17 @@ public class Estacionamento {
             }
         }
 
-        // Procurar automaticamente a primeira vaga livre
-        for (int i = 0; i < vagas.length; i++) {
+        if (vagas[indice] == null) {
+            historico.add("ENTRADA | " + placa + " | VAGA | " + numeroVaga);
+            vagas[indice] = placa;
 
-            if (vagas[i] == null) {
-
-                // Atribuir a vaga ao veículo
-                vagas[i] = placa;
-
-                // Registrar movimentação no histórico
-                historico.add(
-                        "ENTRADA | " + placa + " | VAGA " + (i + 1)
-                );
-
-                System.out.println("Veículo registrado com sucesso!");
-                System.out.println("Vaga atribuída: " + (i + 1));
-                System.out.println("Placa: " + placa);
-
-                return;
-            }
+            System.out.println("Veículo registrado com sucesso!");
+            System.out.println("Vaga: " + numeroVaga);
+            System.out.println("Placa: " + placa);
+        } else {
+            System.out.println("Vaga ocupada!");
+            System.out.println("Veículo estacionado: " + vagas[indice]);
         }
-
-        // Caso todas as vagas estejam ocupadas
-        System.out.println("Estacionamento lotado!");
-        System.out.println("Não existem vagas disponíveis.");
     }
 
     // Registrar saída de veículo

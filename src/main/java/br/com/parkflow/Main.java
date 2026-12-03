@@ -1,10 +1,11 @@
+
 package br.com.parkflow;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
 
+        Scanner scanner = new Scanner(System.in);
         Estacionamento estacionamento = new Estacionamento();
 
         boolean execucaoMenu = true;
@@ -47,6 +48,11 @@ public class Main {
                     break;
 
                 case 3:
+                    if (estacionamento.estaLotado()) {
+                        System.out.println("Estacionamento lotado! Entrada não permitida.");
+                        break;
+                    }
+
                     System.out.print("Digite a placa do veículo: ");
                     String placa = scanner.nextLine().trim();
 

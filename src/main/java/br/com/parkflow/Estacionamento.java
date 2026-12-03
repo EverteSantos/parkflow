@@ -37,8 +37,22 @@ public class Estacionamento {
         System.out.println("Total de vagas livres: " + totalLivres);
     }
 
+    public boolean estaLotado() {
+        for (String vaga : vagas) {
+            if (vaga == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     // Registrar veículo em uma vaga
     public void registrarVeiculos(String placa) {
+
+        if (estaLotado()) {
+            System.out.println("Estacionamento lotado! Todas as 10 vagas estão ocupadas.");
+            return;
+        }
 
         // Validar a placa
         if (placa == null || placa.isBlank()) {
@@ -48,9 +62,13 @@ public class Estacionamento {
 
         placa = placa.trim().toUpperCase();
 
-        for (int i = 0; i < vagas.length; i++){
-            if(placa.equals(vagas[i])) {
-                System.out.println("Placa já cadastrada " + (i + 1));
+        // Verificar se a placa já está cadastrada
+        for (int i = 0; i < vagas.length; i++) {
+
+            if (placa.equals(vagas[i])) {
+                System.out.println(
+                        "Essa placa já está cadastrada na vaga " + (i + 1)
+                );
                 return;
             }
         }

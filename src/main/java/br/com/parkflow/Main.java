@@ -55,23 +55,7 @@ public class Main {
                         break;
                     }
 
-                    System.out.print("Digite o número da vaga: ");
-                    String entrarVaga = scanner.nextLine().trim();
-
-                    if (entrarVaga.isEmpty()) {
-                        System.out.println("Campo em branco, tente novamente");
-                        break;
-                    }
-
-                    int numeroVaga;
-                    try {
-                        numeroVaga = Integer.parseInt(entrarVaga);
-                    } catch (NumberFormatException e) {
-                        System.out.println("Número da vaga inválido! Digite apenas valores numéricos.");
-                        break;
-                    }
-
-                    estacionamento.registrarVeiculos(placa, numeroVaga);
+                    estacionamento.registrarVeiculos(placa);
                     break;
 
                 case 4:

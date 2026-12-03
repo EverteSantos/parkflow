@@ -38,16 +38,7 @@ public class Estacionamento {
     }
 
     // Registrar veículo em uma vaga
-    public void registrarVeiculos(String placa, int numeroVaga) {
-
-        int indice = numeroVaga - 1;
-
-
-        // Verificar se a vaga existe
-        if (indice < 0 || indice >= vagas.length) {
-            System.out.println("Vaga inexistente!");
-            return;
-        }
+    public void registrarVeiculos(String placa) {
 
         // Validar a placa
         if (placa == null || placa.isBlank()) {
@@ -57,31 +48,25 @@ public class Estacionamento {
 
         placa = placa.trim().toUpperCase();
 
-        // Verificar se a placa já está cadastrada
-        for (int i = 0; i < vagas.length; i++) {
-
-            if (placa.equals(vagas[i])) {
-                System.out.println(
-                        "Essa placa já está cadastrada na vaga " + (i + 1)
-                );
+        for (int i = 0; i < vagas.length; i++){
+            if(placa.equals(vagas[i])) {
+                System.out.println("Placa já cadastrada " + (i + 1));
                 return;
             }
         }
 
-        // Verificar se a vaga escolhida está livre
-        if (vagas[indice] == null) {
+        for (int i = 0; i < vagas.length; i++) {
+            if(vagas[i] == null) {
+                int numVaga = i + 1;
 
-            historico.add("ENTRADA | " + placa + " | VAGA | " + numeroVaga);
+                vagas[i] = placa;
+                historico.add("Entrada | " + placa + " | Vaga " + numVaga);
 
-            vagas[indice] = placa;
-
-            System.out.println("Veículo registrado com sucesso!");
-            System.out.println("Vaga: " + numeroVaga);
-            System.out.println("Placa: " + placa);
-
-        } else {
-            System.out.println("Vaga ocupada!");
-            System.out.println("Veículo estacionado: " + vagas[indice]);
+                System.out.println("Veículo registrado");
+                System.out.println("Vaga atribuída: " + numVaga);
+                System.out.println("Placa: " + placa);
+                return;
+            }
         }
     }
 

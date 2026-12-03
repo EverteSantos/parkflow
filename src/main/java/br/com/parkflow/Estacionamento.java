@@ -37,6 +37,27 @@ public class Estacionamento {
         System.out.println("Total de vagas livres: " + totalLivres);
     }
 
+        // Exibir vagas livres e ocupadas
+    public void exibirVagasLivresEOcupadas() {
+
+        int totalLivres = 0;
+        int totalOcupadas = 0;
+
+        for (int i = 0; i < vagas.length; i++) {
+
+            if (vagas[i] == null) {
+                System.out.println("Vaga " + (i + 1) + " - Livre");
+                totalLivres++;
+            } else {
+                System.out.println("Vaga " + (i + 1) + " - Ocupada - Placa: " + vagas[i]);
+                totalOcupadas++;
+            }
+        }
+
+        System.out.println("Total de vagas livres: " + totalLivres);
+        System.out.println("Total de vagas ocupadas: " + totalOcupadas);
+    }
+
     public boolean estaLotado() {
         for (String vaga : vagas) {
             if (vaga == null) {

@@ -11,6 +11,7 @@ public class Main {
         boolean execucaoMenu = true;
 
         while (execucaoMenu) {
+            System.out.println();
             System.out.println("""
                     ====================ParkFlow========================
                             1 - Consultar vagas
@@ -19,6 +20,7 @@ public class Main {
                             4 - Retirar veículo
                             5 - Consultar veículo pela placa
                             6 - Consultar histórico de movimentação
+                            7 - Exibir vagas livres e ocupadas
                             0 - Sair
                     ====================================================
                     """);
@@ -107,13 +109,17 @@ public class Main {
                     estacionamento.consultarHistorico();
                     break;
 
+                case 7:
+                    estacionamento.exibirVagasLivresEOcupadas();
+                    break;
+
                 case 0:
                     System.out.println("Encerrando programa.");
                     execucaoMenu = false;
                     break;
 
                 default:
-                    System.out.println("Opção inválida, escolha entre 0 e 6, tente novamente!");
+                    System.out.println("Opção inválida, escolha entre 0 e 7, tente novamente!");
             }
         }
         scanner.close();

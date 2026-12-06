@@ -37,7 +37,7 @@ public class Estacionamento {
         System.out.println("Total de vagas livres: " + totalLivres);
     }
 
-    // Exibir vagas livres e ocupadas com seus totais (US-02)
+    // Exibir vagas livres e ocupadas (US-02)
     public void exibirVagasLivresEOcupadas() {
 
         int totalLivres = 0;
@@ -48,9 +48,11 @@ public class Estacionamento {
             if (vagas[i] == null) {
                 System.out.println("Vaga " + (i + 1) + " - Livre");
                 totalLivres++;
+
             } else {
                 System.out.println(
-                        "Vaga " + (i + 1) + " - Ocupada - Placa: " + vagas[i]
+                        "Vaga " + (i + 1)
+                        + " - Ocupada - Placa: " + vagas[i]
                 );
                 totalOcupadas++;
             }
@@ -73,7 +75,7 @@ public class Estacionamento {
         return true;
     }
 
-    // Registrar veículo com atribuição automática de vaga
+    // Registrar veículo com atribuição automática
     public void registrarVeiculos(String placa) {
 
         // Validar a placa

@@ -5,8 +5,8 @@ import java.util.ArrayList;
 
 public class Estacionamento {
 
-    private ArrayList<String> historico = new ArrayList<>();
-    private String[] vagas = new String[10];
+    private final ArrayList<String> historico = new ArrayList<>();
+    private final String[] vagas = new String[10];
 
     // Visualizar todas as vagas
     public void visualizarVagas() {
@@ -37,28 +37,21 @@ public class Estacionamento {
         System.out.println("Total de vagas livres: " + totalLivres);
     }
 
+    // Verificar se o estacionamento está lotado
     public boolean estaLotado() {
+
         for (String vaga : vagas) {
+
             if (vaga == null) {
                 return false;
             }
         }
+
         return true;
     }
 
-    // Registrar veículo em uma vaga
-    public void registrarVeiculos(String placa, int numeroVaga) {
-
-        if (estaLotado()) {
-            System.out.println("Estacionamento lotado! Entrada não permitida.");
-            return;
-        }
-
-        int indice = numeroVaga - 1;
-        if (indice < 0 || indice >= vagas.length) {
-            System.out.println("Vaga inexistente!");
-            return;
-        }
+    // Registrar veículo com atribuição automática de vaga
+    public void registrarVeiculos(String placa) {
 
         // Validar a placa
         if (placa == null || placa.isBlank()) {
@@ -79,22 +72,42 @@ public class Estacionamento {
             }
         }
 
-        if (vagas[indice] == null) {
-            historico.add("ENTRADA | " + placa + " | VAGA | " + numeroVaga);
-            vagas[indice] = placa;
+        // Verificar se o estacionamento está lotado
+        if (estaLotado()) {
+            System.out.println(
+                    "Estacionamento lotado! Todas as 10 vagas estão ocupadas."
+            );
+            return;
+        }
 
-            System.out.println("Veículo registrado com sucesso!");
-            System.out.println("Vaga: " + numeroVaga);
-            System.out.println("Placa: " + placa);
-        } else {
-            System.out.println("Vaga ocupada!");
-            System.out.println("Veículo estacionado: " + vagas[indice]);
+        // Procurar automaticamente a primeira vaga livre
+        for (int i = 0; i < vagas.length; i++) {
+
+            if (vagas[i] == null) {
+
+                int numeroVaga = i + 1;
+
+                // Atribuir a vaga ao veículo
+                vagas[i] = placa;
+
+                // Registrar movimentação no histórico
+                historico.add(
+                        "ENTRADA | " + placa + " | VAGA " + numeroVaga
+                );
+
+                System.out.println("Veículo registrado com sucesso!");
+                System.out.println("Vaga atribuída: " + numeroVaga);
+                System.out.println("Placa: " + placa);
+
+                return;
+            }
         }
     }
 
     // Registrar saída de veículo
     public void registrarSaida(String placa) {
 
+        // Validar a placa
         if (placa == null || placa.isBlank()) {
             System.out.println("Placa inválida!");
             return;
@@ -102,10 +115,12 @@ public class Estacionamento {
 
         placa = placa.trim().toUpperCase();
 
+        // Procurar a placa no estacionamento
         for (int i = 0; i < vagas.length; i++) {
 
             if (placa.equals(vagas[i])) {
 
+                // Registrar saída no histórico
                 historico.add(
                         "SAÍDA | " + placa + " | VAGA " + (i + 1)
                 );
@@ -113,8 +128,12 @@ public class Estacionamento {
                 // Liberar a vaga
                 vagas[i] = null;
 
-                System.out.println("Veículo de placa " + placa + " retirado.");
-                System.out.println("Vaga " + (i + 1) + " liberada.");
+                System.out.println(
+                        "Veículo de placa " + placa + " retirado."
+                );
+                System.out.println(
+                        "Vaga " + (i + 1) + " liberada."
+                );
 
                 return;
             }
@@ -131,18 +150,26 @@ public class Estacionamento {
             return;
         }
 
-        System.out.println("=========== HISTÓRICO DE MOVIMENTAÇÃO ===========");
+        System.out.println(
+                "=========== HISTÓRICO DE MOVIMENTAÇÃO ==========="
+        );
 
         for (int i = 0; i < historico.size(); i++) {
-            System.out.println((i + 1) + " - " + historico.get(i));
+
+            System.out.println(
+                    (i + 1) + " - " + historico.get(i)
+            );
         }
 
-        System.out.println("================================================");
+        System.out.println(
+                "================================================"
+        );
     }
 
     // Consultar veículo pela placa
     public void consultarVeiculo(String placa) {
 
+        // Validar a placa
         if (placa == null || placa.isBlank()) {
             System.out.println("Placa inválida!");
             return;
@@ -150,12 +177,15 @@ public class Estacionamento {
 
         placa = placa.trim().toUpperCase();
 
+        // Procurar veículo
         for (int i = 0; i < vagas.length; i++) {
 
             if (placa.equals(vagas[i])) {
+
                 System.out.println("Veículo encontrado!");
                 System.out.println("Placa: " + placa);
                 System.out.println("Vaga: " + (i + 1));
+
                 return;
             }
         }

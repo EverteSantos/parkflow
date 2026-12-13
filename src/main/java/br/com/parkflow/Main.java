@@ -4,6 +4,7 @@ package br.com.parkflow;
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
@@ -21,6 +22,7 @@ public class Main {
                             4 - Retirar veículo
                             5 - Consultar veículo pela placa
                             6 - Consultar histórico de movimentação
+                            7 - Exibir vagas livres e ocupadas
                             0 - Sair
                     ==================================================
                     """);
@@ -28,6 +30,7 @@ public class Main {
             System.out.print("Escolha uma opção: ");
             String entrarOpcao = scanner.nextLine().trim();
 
+            // Validar opção vazia
             if (entrarOpcao.isEmpty()) {
                 System.out.println("Erro! Digite uma opção válida.");
                 continue;
@@ -35,8 +38,10 @@ public class Main {
 
             int opcao;
 
+            // Validar opção numérica
             try {
                 opcao = Integer.parseInt(entrarOpcao);
+
             } catch (NumberFormatException e) {
                 System.out.println("Erro! Digite apenas números.");
                 continue;
@@ -57,11 +62,13 @@ public class Main {
                     String placa = scanner.nextLine().trim();
 
                     if (placa.isEmpty()) {
-                        System.out.println("Campo em branco, tente novamente.");
+                        System.out.println(
+                                "Campo em branco, tente novamente."
+                        );
                         break;
                     }
 
-                    // Atribuição automática da vaga
+                    // Registro com atribuição automática
                     estacionamento.registrarVeiculos(placa);
                     break;
 
@@ -70,7 +77,9 @@ public class Main {
                     String placaSaida = scanner.nextLine().trim();
 
                     if (placaSaida.isEmpty()) {
-                        System.out.println("Campo em branco, tente novamente.");
+                        System.out.println(
+                                "Campo em branco, tente novamente."
+                        );
                         break;
                     }
 
@@ -82,7 +91,9 @@ public class Main {
                     String placaConsulta = scanner.nextLine().trim();
 
                     if (placaConsulta.isEmpty()) {
-                        System.out.println("Campo em branco, tente novamente.");
+                        System.out.println(
+                                "Campo em branco, tente novamente."
+                        );
                         break;
                     }
 
@@ -93,6 +104,10 @@ public class Main {
                     estacionamento.consultarHistorico();
                     break;
 
+                case 7:
+                    estacionamento.exibirVagasLivresEOcupadas();
+                    break;
+
                 case 0:
                     System.out.println("Encerrando o ParkFlow...");
                     execucaoMenu = false;
@@ -100,7 +115,7 @@ public class Main {
 
                 default:
                     System.out.println(
-                            "Opção inválida! Escolha entre 0 e 6."
+                            "Opção inválida! Escolha entre 0 e 7."
                     );
                     break;
             }

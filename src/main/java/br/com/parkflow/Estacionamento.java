@@ -54,7 +54,51 @@ public class Estacionamento {
             }
         }
 
+        // Melhoria SCRUM-39: informar quando não houver vagas
+        if (totalLivres == 0) {
+            System.out.println(
+                    "Estacionamento lotado! Nenhuma vaga livre."
+            );
+        }
+
         System.out.println("Total de vagas livres: " + totalLivres);
+    }
+
+    // Exibir vagas livres e ocupadas com totais
+    public void exibirVagasLivresEOcupadas() {
+
+        int totalLivres = 0;
+        int totalOcupadas = 0;
+
+        for (int i = 0; i < vagas.length; i++) {
+
+            if (vagas[i] == null) {
+                System.out.println("Vaga " + (i + 1) + " - Livre");
+                totalLivres++;
+            } else {
+                System.out.println(
+                        "Vaga " + (i + 1)
+                                + " - Ocupada - Placa: " + vagas[i]
+                );
+                totalOcupadas++;
+            }
+        }
+
+        System.out.println("Total de vagas livres: " + totalLivres);
+        System.out.println("Total de vagas ocupadas: " + totalOcupadas);
+    }
+
+    // Verificar se o estacionamento está lotado
+    public boolean estaLotado() {
+
+        for (String vaga : vagas) {
+
+            if (vaga == null) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     // Registrar veículo com atribuição automática

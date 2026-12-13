@@ -54,6 +54,13 @@ public class Estacionamento {
             }
         }
 
+        // Melhoria SCRUM-39: informar quando não houver vagas
+        if (totalLivres == 0) {
+            System.out.println(
+                    "Estacionamento lotado! Nenhuma vaga livre."
+            );
+        }
+
         System.out.println("Total de vagas livres: " + totalLivres);
     }
 
